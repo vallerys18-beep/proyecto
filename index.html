@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencias únicas - Jar Bubbly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Jar Bubbly</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="mision.html">Misión</a></li>
+                    <li><a href="vision.html">Visión</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="contacto.html">Contáctanos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Experiencias únicas e innolvidables</h1>
+            <p>Descubre una experiencia emocionante en cada envío.</p>
+            <a href="nosotros.html" class="cta-button">Conoce nuestra historia</a>
+        </section>
+
+        <div class="container">
+            <section class="content-section">
+                <h2>Bienvenido a Jar Bubbly</h2>
+                <p>
+                    En  Jar Bubbly reinventamos la forma de acompañar cada sorbo. 
+                    Nacimos con la idea de transformar lo cotidiano en algo especial, fusionando diseño, funcionalidad y sostenibilidad. Nuestra propuesta va más allá de un simple vaso: buscamos que cada pieza cuente una historia, inspire ternura y contribuya al cuidado del planeta.
+                    <br><br>
+                    Elaborados con materiales amigables con el ambiente, nuestros vasos destacan por sus colores, formas y acabados únicos. Algunos incluyen tiernos llaveros de ositos, pensados para añadir un toque de encanto a tu día. Desde un vaso para el café de la mañana hasta un regalo significativo para alguien especial, cada producto refleja nuestra esencia: crear belleza con propósito.                  
+                </p>
+
+                <div class="carousel">
+  <div class="slides fade">
+    <img src="images/ositos.jpeg" alt="Café 1">
+  </div>
+  <div class="slides fade">
+    <img src="images/vasos.jpeg" alt="Café 2">
+  </div>
+  <div class="slides fade">
+    <img src="images/vasos con nombres.jpeg" alt="Café 3">
+  </div>
+  <div class="slides fade">
+    <img src="images/vasos 3.jpeg" alt="Café 4">
+  </div>
+  <div class="slides fade">
+    <img src="images/ositos 2.jpeg" alt="Café 5">
+  </div>
+
+  <!-- Controles -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<!-- Puntos indicadores -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+</div>
+
+<script>
+let slideIndex = 0;
+let slideTimer;
+
+function showSlides() {
+  const slides = document.getElementsByClassName("slides");
+  const dots = document.getElementsByClassName("dot");
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active-dot", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active-dot";
+  slideTimer = setTimeout(showSlides, 4000); // cada 4 segundos
+}
+
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+document.addEventListener("DOMContentLoaded", showSlides);
+</script>
+
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jar Bubbly. Todos los derechos reservados.</p>
+            
+        </div>
+    </footer>
+
+</body>
+</html>
